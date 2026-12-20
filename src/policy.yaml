@@ -1,0 +1,7 @@
+# Policy: the three thresholds. DECLARED, not learned — no ML, no
+# seasonality. A key with a genuinely bursty owner will false-positive
+# on VELOCITY_SPIKE; tune the factor per key-class here.
+
+idle_window_seconds: 604800     # 7 days: silent longer, then used -> replay indicator
+spike_factor: 10.0              # instantaneous rate > 10x the key's own EMA
+ema_alpha: 0.2                  # baseline adaptation rate

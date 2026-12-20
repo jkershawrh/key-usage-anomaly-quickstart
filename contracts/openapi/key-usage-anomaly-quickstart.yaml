@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: Key Usage Anomaly Engine
+  version: 1.0.0
+  description: >
+    Detection for the replay signature: per-key baselines over a usage
+    stream, three declared anomaly classes — FIRST_USE_AFTER_IDLE,
+    NEW_SOURCE, VELOCITY_SPIKE — each raised with the evidence of
+    which baseline it broke. Thresholds are declared, not learned.
+paths:
+  /api/v1/usage:
+    post:
+      summary: Feed one usage event (the attribution half's output)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key_id]
+              properties:
+                key_id: {type: string}
+                source:
+                  type: string
+                  description: namespace/pod/region the usage came from — new sources raise NEW_SOURCE.
+                tokens: {type: number}
+                ts:
+                  type: number
+                  description: unix seconds; defaults to now (events may arrive out of order — feed in order).
+      responses:
+        "200":
+          description: The anomalies this event raised (possibly empty), each with evidence.
+        "400":
+          description: Malformed event.
+  /api/v1/anomalies:
+    get:
+      summary: The anomaly list (last 100), newest last
+      responses:
+        "200":
+          description: Every anomaly with its class, key, source, and evidence.
+  /api/v1/baselines/{key_id}:
+    get:
+      summary: The key's baseline (sources, EMA, event count)
+      parameters:
+        - in: path
+          name: key_id
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: The baseline an anomaly is judged against.
+        "404":
+          description: Unknown key.
+  /metrics:
+    get:
+      summary: Prometheus export (anomaly counts by class, keys tracked)
+      responses:
+        "200":
+          description: text/plain metrics
+  /healthz:
+    get:
+      summary: Liveness and counts
+      responses:
+        "200":
+          description: OK

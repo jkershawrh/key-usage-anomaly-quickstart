@@ -1,0 +1,55 @@
+# Claim registry — public claims this repo may make, and their evidence.
+
+claims:
+  - claim: >
+      Three declared anomaly classes fire on their intended signatures —
+      first-use-after-idle with the idle gap as evidence, new-source with
+      the known-source set, velocity-spike judged against the key's own
+      pre-event EMA — and the first-ever use establishes the baseline
+      rather than tripping it.
+    evidence: tests/unit/test_anomaly.py
+    state: verified
+
+  - claim: >
+      Every anomaly carries its evidence and is journaled; the baseline
+      is queryable next to the anomaly that broke it.
+    evidence: tests/unit/test_anomaly.py
+    state: verified
+
+  - claim: >
+      The full replay scenario works over HTTP: a key's normal life,
+      then a long-idle, new-source burst raising all three classes with
+      evidence, surfaced in /api/v1/anomalies and /metrics.
+    evidence: tests/integration/test_scenario.py
+    state: verified
+
+  - claim: >
+      Spike detection is relative to the key's own baseline, so a
+      500-token burst flags a quiet key and not a busy one.
+    evidence: tests/unit/test_anomaly.py
+    state: verified
+
+  - claim: >
+      The thresholds are learned from the traffic and adapt per key.
+    evidence: null
+    state: unverified
+    note: >
+      False, and stated: thresholds are declared in one policy file — no
+      ML, no seasonality. Do not present this as adaptive.
+
+  - claim: >
+      Detection reduces credential-incident damage (faster containment).
+    evidence: null
+    state: unverified
+    note: >
+      Plausible and unmeasured; no evaluation with a human baseline
+      exists. The engine produces triage facts, not containment.
+
+  - claim: >
+      The engine detects key compromise.
+    evidence: null
+    state: unverified
+    note: >
+      False, and stated: it detects USAGE anomalies. An attacker matching
+      the owner's pattern from the owner's source is invisible. Pair with
+      short-lived credentials and the lease registry.

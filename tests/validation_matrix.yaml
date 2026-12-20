@@ -1,0 +1,39 @@
+stages:
+  - stage: stage_0_contracts
+    description: The OpenAPI contract is loadable and declares the three classes and the evidence contract
+    evidence:
+      - tests/contracts/test_openapi_compliance.py
+    state: green
+
+  - stage: stage_2_unit
+    description: >
+      The three rules and their evidence; baseline-vs-anomaly ordering
+      (first use establishes, doesn't trip); relative spike detection;
+      journaling with evidence.
+    evidence:
+      - tests/unit/test_anomaly.py
+    state: green
+
+  - stage: stage_3_integration
+    description: >
+      The full replay scenario over HTTP: normal life, then the
+      three-class leak signature with evidence, anomaly list, metrics,
+      baseline visibility.
+    evidence:
+      - tests/integration/test_scenario.py
+    state: green
+
+  - stage: stage_5_publication
+    description: README documents the env contract, states limits, and carries no credentials
+    evidence:
+      - tests/publication/test_readme.py
+    state: green
+
+  - stage: stage_4_benchmarks
+    description: >
+      Empty until a baseline exists: throughput of the observe() hot path
+      and memory at large key counts are the metrics that matter before
+      any production claim.
+    evidence:
+      - tests/benchmark_rubric.yaml
+    state: red
