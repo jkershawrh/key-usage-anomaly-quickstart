@@ -1,0 +1,10 @@
+apiVersion: v2
+name: key-usage-anomaly
+description: Detect leaked-key replay via per-key baselines — idle, new-source, velocity signatures on Red Hat OpenShift
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: praxis-lab factory
+    url: github.com/jkershawrh/praxis-lab
+keywords: [security, anomaly-detection, key-replay, openshift, quickstart]

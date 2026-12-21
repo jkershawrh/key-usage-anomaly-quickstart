@@ -1,0 +1,25 @@
+replicaCount: 1
+image:
+  repository: key-usage-anomaly
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8080
+policy:
+  config: |
+    idle_window_seconds: 604800
+    spike_factor: 10.0
+    ema_alpha: 0.2
+    rate_window_seconds: 60.0
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1000m
+    memory: 256Mi
+route:
+  enabled: true
+  tls:
+    termination: edge

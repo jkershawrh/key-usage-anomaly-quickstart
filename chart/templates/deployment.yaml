@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "anomaly.fullname" . }}
+  labels:
+    app.kubernetes.io/name: {{ include "anomaly.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "anomaly.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "anomaly.fullname" . }}
+    spec:
+      containers:
+        - name: anomaly
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+          env:
+            - name: ANOMALY_CONFIG
+              value: /etc/anomaly/policy.yaml
+          volumeMounts:
+            - name: policy
+              mountPath: /etc/anomaly/policy.yaml
+              subPath: policy.yaml
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+      volumes:
+        - name: policy
+          configMap:
+            name: {{ include "anomaly.fullname" . }}-policy
+            items:
+              - key: policy.yaml
+                path: policy.yaml
