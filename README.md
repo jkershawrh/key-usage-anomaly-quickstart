@@ -1,4 +1,5 @@
 # Know When Your Key Is Being Replayed
+> ✅ Published on [docs.redhat.com/learn/ai-quickstarts](https://www.docs.redhat.com/learn/ai-quickstarts) — part of the **Red Hat AI Quickstart** catalog. Source: `rhpds/showroom` via `ai-quickstart-pub`.
 
 Detect leaked credential replay on Red Hat OpenShift via per-key baselines — idle, new-source, and velocity signatures with evidence.
 
